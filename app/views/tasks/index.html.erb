@@ -1,0 +1,4 @@
+<% @tasks.each do |task| %>
+  <%= task.task %>
+  <%= link_to "Show", user_category_task_path(current_user, @category, task) %>
+<% end %> 

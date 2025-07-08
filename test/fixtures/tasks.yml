@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  task: MyString
+  category: one
+  deadline: 2025-07-03
+  status: false
+
+two:
+  task: MyString
+  category: two
+  deadline: 2025-07-03
+  status: false

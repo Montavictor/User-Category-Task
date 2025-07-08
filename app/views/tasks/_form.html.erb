@@ -1,0 +1,23 @@
+<%= form_with model: [@user, @category, @task], class: "form" do |form| %>
+  <label>
+    Task:
+    <%= form.text_field :task, required: true %>
+  </label>
+  <br><br>
+  <label>
+    Deadline:
+    <%= form.date_field :deadline, required: true %>
+  </label>
+  <br><br>
+  <label>
+    Category:
+    <%= form.collection_select :category_id, current_user.categories, :id, :category, prompt: "Select a category" %>
+  </label>
+  <br><br>
+  <label>
+    Status:
+    <%= form.select :status, [["Incomplete", false], ["Complete", true]], prompt: "Select status" %>
+  </label>
+  <br><br>
+  <%= form.submit "Submit" %>
+<% end %>

@@ -1,0 +1,14 @@
+<h2>Which category do you want your task in?</h2>
+
+<% if @categories.empty? %>
+  <p>You have no categories yet.</p>
+  <%= link_to "Create a Category", new_category_path, class: "btn btn-primary" %>
+<% else %>
+  <%= form_with url: redirect_to_new_task_path, method: :get, local: true do |form| %>
+  <%= form.label :category_id, "Select a Category:" %><br>
+  <%= form.select :category_id, options_from_collection_for_select(@categories, :id, :category), prompt: "Choose a category", required: true %>
+
+  <br><br>
+  <%= form.submit "Continue", class: "btn btn-primary" %>
+  <% end %>
+<% end %>

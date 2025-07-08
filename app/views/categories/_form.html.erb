@@ -1,0 +1,11 @@
+<%= form_with model: [ @user, @category ],  class: "form" do |form| %>
+  <label>
+    <h2>Add a New Category: </h2>
+    <%= form.text_field :category, class: "input", required: true %>
+    <% @category.errors.full_messages_for(:category).each do |message| %>
+      <div class="error-message"><%= message %></div>
+    <% end %>
+  </label>
+  <br>
+  <%= form.submit "Submit", class: "submit" %>
+<% end %>

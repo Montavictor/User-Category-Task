@@ -1,0 +1,26 @@
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Task</th>
+      <th>Category</th>
+      <th>Deadline</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr>
+        <td><%= @task.task %></td>
+        <td><%= @task.category.category %></td>
+        <td><%= @task.deadline.strftime("%d %B %Y") %></td>
+        <td><%= @task.status ? "Completed" : "Pending" %></td>
+        <td>
+          <%= link_to 'Edit', edit_user_category_task_path(current_user, @task.category, @task), class: "btn btn-sm btn-outline-primary" %>
+          <%= link_to 'Delete', user_category_task_path(current_user, @task.category, @task), data: {
+                    turbo_method: :delete,
+                    turbo_confirm: "Are you sure?"
+                  } %>
+        </td>
+      </tr>
+  </tbody>
+</table>

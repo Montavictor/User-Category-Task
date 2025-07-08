@@ -1,0 +1,26 @@
+<h1>All Categories for <%= current_user.email %></h1>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @categories.each do |category| %>
+      <tr>
+        <td><%= link_to  "#{category.category}", user_category_path(current_user, category) %></td>
+        <td>
+          <%= link_to "Show", user_category_path(current_user, category) , class: "btn btn-sm btn-outline-primary" %>
+          <%= link_to 'Edit', edit_user_category_path(current_user, category), class: "btn btn-sm btn-outline-primary" %>
+          <%= link_to 'Delete', user_category_path(current_user, category), data: {
+                    turbo_method: :delete,
+                    turbo_confirm: "Are you sure?"
+                  } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>  
+</table>
+<%= link_to  "Create New Category", new_user_category_path(current_user, @category) %>
