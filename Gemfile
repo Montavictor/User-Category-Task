@@ -57,3 +57,4 @@ end
 
 source "https://rubygems.org"
 gem 'devise', '~> 4.9', '>= 4.9.4'
+gem "tailwindcss-rails", "~> 2.0"

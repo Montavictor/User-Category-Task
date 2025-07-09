@@ -1,0 +1,29 @@
+<h1>Today's Priority Tasks</h1>
+
+<% if @tasks.any? %>
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th>Category</th>
+        <th>Deadline</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @tasks.each do |task| %>
+        <tr>
+          <td><%= task.task %></td>
+          <td><%= task.category.category %></td>
+          <td><%= task.deadline.strftime("%d %B %Y") %></td>
+          <td>
+            <%= link_to 'Show', user_category_task_path(current_user, task.category, task) %>
+            <%= link_to 'Edit', edit_user_category_task_path(current_user, task.category, task) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No priority tasks for today</p>
+<% end %>

@@ -1,34 +1,52 @@
-<h1>All Tasks for <%= current_user.email %></h1>
+<h1 class="text-2xl font-bold mb-6 text-gray-800">
+  All Tasks for <%= current_user.email %>
+</h1>
 
-<table border="1" cellpadding="8" cellspacing="0">
-  <thead>
-    <tr>
-      <th>Task</th>
-      <th>Category</th>
-      <th>Deadline</th>
-      <th>Status</th>
-      <th>Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @tasks.each do |task| %>
-      <tr>
-        <td><%= task.task %></td>
-        <td><%= task.category.category %></td>
-        <td><%= task.deadline.strftime("%d %B %Y") %></td>
-        <td><%= task.status ? "Completed" : "Pending" %></td>
-        <td>
-          <%= link_to 'Show', user_category_task_path(current_user, task.category, task), class: "btn btn-sm btn-outline-primary" %>
-          <%= link_to 'Edit', edit_user_category_task_path(current_user, task.category, task), class: "btn btn-sm btn-outline-primary" %>
-          <%= link_to 'Delete', user_category_task_path(current_user, task.category, task), data: {
-                    turbo_method: :delete,
-                    turbo_confirm: "Are you sure?"
-                  } %>
-        </td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+<% if @tasks.any? %>
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200 shadow rounded-lg bg-white">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Task</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Category</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Deadline</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Status</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <% @tasks.each do |task| %>
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4"><%= task.task %></td>
+            <td class="px-6 py-4"><%= task.category.category %></td>
+            <td class="px-6 py-4"><%= task.deadline.strftime("%d %B %Y") %></td>
+            <td class="px-6 py-4">
+              <% if task.status %>
+                <span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-700 rounded">
+                  Completed
+                </span>
+              <% else %>
+                <span class="inline-block px-2 py-1 text-xs font-semibold bg-yellow-100 text-yellow-700 rounded">
+                  Pending
+                </span>
+              <% end %>
+            </td>
+            <td class="px-6 py-4 space-x-2">
+              <%= link_to "Show", user_category_task_path(current_user, task.category, task), class: "inline-block px-3 py-1 text-sm text-white bg-blue-500 hover:bg-blue-600 rounded" %>
+              <%= link_to "Edit", edit_user_category_task_path(current_user, task.category, task), class: "inline-block px-3 py-1 text-sm text-yellow-500 border border-yellow-500 hover:bg-yellow-50 rounded" %>
+              <%= link_to "Delete", user_category_task_path(current_user, task.category, task), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "inline-block px-3 py-1 text-sm text-red-600 border border-red-600 hover:bg-red-50 rounded" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="p-4 bg-yellow-50 text-yellow-700 border border-yellow-200 rounded">
+    You don't have any tasks yet!
+  </div>
+<% end %>
 
-<%= link_to "Create New Task", select_task_category_path, class: "btn btn-primary" %>
-
+<div class="mt-6">
+  <%= link_to "Create New Task", select_task_category_path, class: "inline-block px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600" %>
+</div>

@@ -21,12 +21,21 @@ end
   get "/dashboard", to: "pages#index"
   get 'tasks/select_category', to: 'tasks#select_category', as: :select_task_category
   get 'tasks/redirect_to_new_task', to: 'tasks#redirect_to_new_task', as: :redirect_to_new_task
-
   
+
+
   resources :users, only: [] do
+    get 'priority_tasks', to: 'tasks#priority_task', on: :member
     get 'all_tasks', to: 'tasks#all', on: :member
     resources :categories do
       resources :tasks 
     end
   end
+  # Error Handling
+  get "/404", to: "errors#not_found", as: "errors_not_found"
+  get 'not_found', to: 'errors#not_found', as: :not_found
+  get 'internal_server_error', to: 'errors#internal_server_error', as: :internal_server_error
+
+  match "*unmatched", to: "errors#not_found", via: :all
+
 end

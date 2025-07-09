@@ -2,8 +2,8 @@
 
 one:
   category: MyString
-  users: one
+  user: one
 
 two:
   category: MyString
-  users: two
+  user: two

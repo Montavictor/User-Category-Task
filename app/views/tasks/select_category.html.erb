@@ -2,7 +2,7 @@
 
 <% if @categories.empty? %>
   <p>You have no categories yet.</p>
-  <%= link_to "Create a Category", new_category_path, class: "btn btn-primary" %>
+  <%= link_to "Create a Category", new_user_category_path(current_user), class: "btn btn-primary" %>
 <% else %>
   <%= form_with url: redirect_to_new_task_path, method: :get, local: true do |form| %>
   <%= form.label :category_id, "Select a Category:" %><br>
